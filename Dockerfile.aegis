@@ -12,7 +12,10 @@ COPY config ./config
 COPY scripts ./scripts
 COPY benchmarks ./benchmarks
 
-RUN pip install --no-cache-dir -e .
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir -r requirements-py.lock \
+    && pip install --no-cache-dir --no-deps "agentsentinel @ git+https://github.com/tamilselvan04200803-max/agentsentinel.git@c88a0cfa84214c919d2b6a5acf68b00e6c90b95d" \
+    && pip install --no-cache-dir --no-deps -e .
 
 USER 65534:65534
 
